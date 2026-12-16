@@ -1,0 +1,13 @@
+{
+  "name": "hero-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ultra-fast aggregator API for Cloudflare Hero Slider Workers (Render Free Tier optimized)",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.mjs"
+  }
+}

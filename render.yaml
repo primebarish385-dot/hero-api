@@ -1,0 +1,55 @@
+# =============================================================================
+# Render Blueprint — Hero Aggregator API
+# =============================================================================
+# Deploy via Render Dashboard → New → Blueprint → Connect this repo.
+# All settings (runtime, start command, health check, env vars) are pre-filled.
+# =============================================================================
+
+services:
+  - type: web
+    name: hero-api
+    runtime: node
+    plan: free
+    region: singapore          # change to "oregon", "frankfurt", etc. if needed
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /health
+    buildCommand: "echo 'No build required'"
+    startCommand: "node src/server.mjs"
+    envVars:
+      # Node runtime version (native fetch + AbortSignal.timeout require Node 20+)
+      - key: NODE_VERSION
+        value: "20.11.0"
+
+      # -----------------------------------------------------------------------
+      # Main Hero Worker Pool (dynamic discovery: HERO_WORKER_1..N)
+      # To add a new worker later, simply append HERO_WORKER_6, HERO_WORKER_7...
+      # -----------------------------------------------------------------------
+      - key: HERO_WORKER_1
+        value: "https://hero-api-1.getanime814.workers.dev"
+      - key: HERO_WORKER_2
+        value: "https://hero-api-2.cft1818.workers.dev"
+      - key: HERO_WORKER_3
+        value: "https://hero-api-3.taiwansixtynine0987.workers.dev"
+      - key: HERO_WORKER_4
+        value: "https://hero-api-4.guestacc7797.workers.dev"
+      - key: HERO_WORKER_5
+        value: "https://hero-api-5.primebarish385.workers.dev"
+
+      # -----------------------------------------------------------------------
+      # Backup Worker (used only if all main attempts fail)
+      # -----------------------------------------------------------------------
+      - key: HERO_WORKER_BACKUP
+        value: "https://hero-api-backup.nxp-xyz.workers.dev"
+
+      # -----------------------------------------------------------------------
+      # Runtime tuning
+      # -----------------------------------------------------------------------
+      - key: REQUEST_TIMEOUT_MS
+        value: "3000"
+      - key: ALLOWED_ORIGIN
+        value: "*"
+      - key: BROWSER_CACHE_MAX_AGE
+        value: "300"
+      - key: INCLUDE_WORKER_IN_BODY
+        value: "false"
